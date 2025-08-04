@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI 금융 컨시어지 디자인 시스템 */
+
+@layer base {
+  :root {
+    /* 핵심 브랜드 색상 - 신뢰감 있는 금융 색상 */
+    --background: 250 100% 99%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* 메인 브랜드 색상 - 금융 신뢰성을 위한 딥 블루 */
+    --primary: 220 85% 25%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 220 60% 35%;
+    --primary-lighter: 220 40% 85%;
+
+    /* 보조 색상 - 차분한 그레이 */
+    --secondary: 220 10% 95%;
+    --secondary-foreground: 220 15% 25%;
+
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    /* 액센트 색상 - 성공/안전을 위한 그린 */
+    --accent: 150 60% 45%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 150 40% 85%;
+
+    /* 상태 색상 */
+    --success: 150 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 85% 55%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 95%;
+    --ring: 220 85% 25%;
+
+    --radius: 0.75rem;
+
+    /* 그라디언트 */
+    --gradient-primary: linear-gradient(135deg, hsl(220 85% 25%), hsl(220 60% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(150 60% 45%), hsl(150 40% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 85% 25%) 0%, hsl(150 60% 45%) 100%);
+
+    /* 그림자 */
+    --shadow-soft: 0 4px 20px -4px hsl(220 85% 25% / 0.1);
+    --shadow-glow: 0 0 30px hsl(220 85% 25% / 0.15);
+
+    /* 애니메이션 */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* 접근성 - 고령층을 위한 기본 폰트 크기 */
+    --font-size-base: 1rem;
+    --font-size-large: 1.25rem;
+    --font-size-xl: 1.5rem;
+
+    /* 사이드바 */
+    --sidebar-background: 220 15% 98%;
+    --sidebar-foreground: 220 15% 25%;
+    --sidebar-primary: 220 85% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 95%;
+    --sidebar-accent-foreground: 220 15% 25%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 220 85% 25%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 220 70% 60%;
+    --primary-foreground: 220 25% 8%;
+    --primary-light: 220 60% 70%;
+    --primary-lighter: 220 40% 25%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 10% 85%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 150 50% 55%;
+    --accent-foreground: 220 25% 8%;
+    --accent-light: 150 30% 25%;
+
+    --success: 150 50% 55%;
+    --warning: 35 80% 65%;
+    --destructive: 0 80% 65%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 20%;
+    --ring: 220 70% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(220 70% 60%), hsl(220 60% 70%));
+    --gradient-accent: linear-gradient(135deg, hsl(150 50% 55%), hsl(150 40% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 60%) 0%, hsl(150 50% 55%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 30px hsl(220 70% 60% / 0.2);
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 220 10% 85%;
+    --sidebar-primary: 220 70% 60%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 220 10% 85%;
+    --sidebar-border: 220 15% 25%;
+    --sidebar-ring: 220 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* 접근성을 위한 고대비 모드 지원 */
+  @media (prefers-contrast: high) {
+    :root {
+      --border: 220 15% 60%;
+      --ring: 220 85% 15%;
+    }
+  }
+
+  /* 동작 줄이기 설정 존중 */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* 고령층을 위한 기본 폰트 크기 조정 */
+  .accessibility-large {
+    font-size: var(--font-size-large);
+  }
+
+  .accessibility-xl {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
